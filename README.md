@@ -1,54 +1,82 @@
-# GetAPI Official Agent Skills
+<div align="center">
+  <img src="./assets/logo.svg" width="56" height="56" alt="GetAPI Logo" />
+  <h1>GetAPI Agent Skills</h1>
+  <p>Official Agent Skills (<code>SKILL.md</code>) for live USD pricing comparison, AI image generation and editing, and non-blocking async video workflows on GetAPI.</p>
+  <p>
+    <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+  </p>
+  <p>
+    <a href="https://github.com/getapi-pro/skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/getapi-pro/skills/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
+    <a href="https://skills.sh/getapi-pro/skills"><img src="https://skills.sh/b/getapi-pro/skills" alt="skills.sh" height="20" /></a>
+    <a href="https://www.skillsdirectory.com/skills/getapi-pro-getapi-pricing"><img src="https://www.skillsdirectory.com/api/skills/getapi-pro-getapi-pricing/badge" alt="Skills Directory Security Grade A" height="20" /></a>
+    <a href="https://www.npmjs.com/package/getapi-mcp-server"><img src="https://img.shields.io/npm/v/getapi-mcp-server?style=flat-square&label=MCP%20npm&color=0d9488" alt="MCP Server npm version" /></a>
+    <a href="https://getapi.pro/skills"><img src="https://img.shields.io/badge/Skills_Hub-getapi.pro%2Fskills-0f766e?style=flat-square" alt="Official Skills Hub" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="MIT License" /></a>
+  </p>
+  <p>
+    <a href="https://cursor.com/install-mcp?name=getapi&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdldGFwaS1tY3Atc2VydmVyIl19"><img src="https://img.shields.io/badge/Cursor-Add_MCP_Server-111827?style=for-the-badge&logo=cursor&logoColor=white" alt="Install MCP in Cursor" /></a>&nbsp;&nbsp;<a href="https://vscode.dev/redirect?url=vscode:mcp/install?%7B%22name%22%3A%22getapi%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22getapi-mcp-server%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code-Add_MCP_Server-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install MCP in VS Code" /></a>
+  </p>
+  <p>
+    <a href="#included-skills">Included Skills</a> · <a href="#quick-start">Quick Start</a> · <a href="#client-skills-directory-reference">Client Directories</a> · <a href="#common-workflows">Workflows</a> · <a href="#security-privacy-and-release-roadmap">Security</a>
+  </p>
+</div>
 
-Official Agent Skills (`SKILL.md`) for [GetAPI (getapi.pro)](https://getapi.pro/skills), built for AI coding clients and agents that support the open Agent Skills format.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=flat-square)](./LICENSE)
-[![Skills Hub](https://img.shields.io/badge/Skills_Hub-getapi.pro%2Fskills-0F766E?style=flat-square)](https://getapi.pro/skills)
-[![npm getapi-mcp-server](https://img.shields.io/npm/v/getapi-mcp-server?style=flat-square&label=getapi-mcp-server&color=0D9488)](https://www.npmjs.com/package/getapi-mcp-server)
+---
 
 ## Included Skills
 
-| Skill | What it does | API key required |
-| --- | --- | --- |
-| [`getapi-pricing`](./skills/getapi-pricing/SKILL.md) | List live published models, compare GetAPI USD rates against official vendor pricing, inspect prompt cache tiers, and estimate workload cost. | No |
-| [`getapi-image`](./skills/getapi-image/SKILL.md) | Compare image models, run pre-flight USD cost estimation, generate or edit images (Nano Banana, GPT-Image, Seedream, MiniMax H3 Image, Qwen Image), and audit receipts. | Yes for generation; No for pricing |
-| [`getapi-video`](./skills/getapi-video/SKILL.md) | Compare video models, estimate duration-based USD cost, submit non-blocking async video tasks (Seedance, Kling, Wan, MiniMax H3), poll and save MP4 output, and audit receipts. | Yes for generation; No for pricing |
+Each skill uses the open Agent Skills `SKILL.md` format and executes against live catalog data from [`getapi-mcp-server`](https://github.com/getapi-pro/getapi-mcp-server) across Windows, macOS, and Linux.
 
-## Install
+| Skill | Capabilities | API Key | Security Audit |
+| :--- | :--- | :---: | :---: |
+| [`getapi-pricing`](./skills/getapi-pricing/SKILL.md) | List live published models, compare USD rates against official vendor pricing, inspect prompt cache tiers, and estimate planned workload cost. | **Not required** | [Grade A (100/100)](https://www.skillsdirectory.com/skills/getapi-pro-getapi-pricing) |
+| [`getapi-image`](./skills/getapi-image/SKILL.md) | Compare image models, show mandatory pre-flight USD estimates, generate or edit images (Nano Banana, GPT-Image, Seedream, MiniMax H3 Image, Qwen Image), save locally, and audit receipts. | Quote: No / Generate: Yes | [Grade A (100/100)](https://www.skillsdirectory.com/skills/getapi-pro-getapi-image) |
+| [`getapi-video`](./skills/getapi-video/SKILL.md) | Compare video models, estimate duration-based USD cost, submit non-blocking async jobs (Seedance, Kling, Wan, MiniMax H3), poll and download MP4 output, and audit receipts. | Quote: No / Generate: Yes | [Grade A (100/100)](https://www.skillsdirectory.com/skills/getapi-pro-getapi-video) |
 
-Install all three skills with the Agent Skills CLI:
+---
+
+## Quick Start
+
+> [!TIP]
+> **Zero-key mode works immediately.** Install the skills and leave `GETAPI_API_KEY` empty to run `getapi-pricing` for live model discovery, official price comparison, and workload estimation. Add a key from [getapi.pro/keys](https://getapi.pro/keys) in your MCP environment configuration only when generating images or videos or auditing receipts.
+
+### 1. Install the Skills
 
 ```bash
+# Install all three skills via the Agent Skills CLI
 npx skills add getapi-pro/skills
-```
 
-To install a single skill:
-
-```bash
+# Or install a single skill
 npx skills add getapi-pro/skills --skill getapi-pricing
 npx skills add getapi-pro/skills --skill getapi-image
 npx skills add getapi-pro/skills --skill getapi-video
 ```
 
-You can also copy any folder under `skills/` into your client's personal skills directory (for example `~/.claude/skills/`, `~/.cursor/skills/`, `~/.agents/skills/`, `~/.copilot/skills/`, `~/.config/opencode/skills/`, `~/.gemini/skills/`, or import into Cherry Studio / Chatbox).
+### 2. Enable the MCP Runtime (`getapi-mcp-server`)
 
-## MCP Runtime Setup
+These skills call the published MIT package [`getapi-mcp-server`](https://github.com/getapi-pro/getapi-mcp-server) over stdio via `npx -y getapi-mcp-server`.
 
-These skills execute against the published MIT MCP server [`getapi-mcp-server`](https://github.com/getapi-pro/getapi-mcp-server) via `npx -y getapi-mcp-server`. It works across Windows, macOS, and Linux with no platform-specific binary download required.
+#### One-Click Editor Setup
 
-Print ready-to-paste client configuration with the built-in helper:
+Click **Cursor** or **VS Code** at the top of this README to add the MCP server directly.
+
+#### Terminal Clients
 
 ```bash
-npx -y getapi-mcp-server config claude-code
-npx -y getapi-mcp-server config cursor
-npx -y getapi-mcp-server config codex
-npx -y getapi-mcp-server config vscode
-npx -y getapi-mcp-server config gemini-cli
-npx -y getapi-mcp-server config opencode
-npx -y getapi-mcp-server config cherry-studio
+# Claude Code (add -e GETAPI_API_KEY=<YOUR_KEY> before "--" for media generation)
+claude mcp add getapi -- npx -y getapi-mcp-server
+
+# OpenAI Codex CLI (add --env GETAPI_API_KEY=<YOUR_KEY> before "--" for media generation)
+codex mcp add getapi -- npx -y getapi-mcp-server
+
+# Gemini CLI (add -e GETAPI_API_KEY=<YOUR_KEY> before "--" for media generation)
+gemini mcp add getapi -- npx -y getapi-mcp-server
 ```
 
-Or add the server manually in JSON-based MCP clients (such as Cursor, Claude Desktop, VS Code, Cline, Zed, or Windsurf):
+#### Config Files and Desktop Clients
+
+<details>
+<summary><strong>Cursor</strong> · <code>~/.cursor/mcp.json</code> or project <code>.cursor/mcp.json</code></summary>
 
 ```json
 {
@@ -63,22 +91,153 @@ Or add the server manually in JSON-based MCP clients (such as Cursor, Claude Des
   }
 }
 ```
+</details>
 
-- Leave `GETAPI_API_KEY` empty to use `getapi-pricing` immediately (live catalog lookup, official vendor comparison, and workload estimation work without an account).
-- When running `getapi-image` or `getapi-video` generation, place your inference key from [getapi.pro/keys](https://getapi.pro/keys) in the MCP server environment config. Do not paste API keys into chat messages.
-- Run `npx -y getapi-mcp-server doctor` to verify connectivity, latency, and optional key authentication.
+<details>
+<summary><strong>VS Code / GitHub Copilot</strong> · <code>.vscode/mcp.json</code></summary>
 
-## Version Roadmap and Signed Native Bundles
+```json
+{
+  "servers": {
+    "getapi": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "getapi-mcp-server"],
+      "env": {
+        "GETAPI_API_KEY": "${input:getapi_api_key}"
+      }
+    }
+  }
+}
+```
+</details>
 
-- **v1.0.0 (this repository)**: Standard `SKILL.md` skills powered by the cross-platform npm MCP server `getapi-mcp-server`, ready to install today on Windows, macOS, and Linux.
-- **Native signed runtime (rolled out at [getapi.pro/skills](https://getapi.pro/skills))**: Optional Ed25519-verified release bundles backed by the local `getapi_creator` binary with OS keychain credential isolation. Skill names (`getapi-image` and `getapi-video`) stay the same so you can upgrade in place without renaming.
+<details>
+<summary><strong>Windsurf</strong> · <code>~/.codeium/windsurf/mcp_config.json</code></summary>
 
-## Related Links
+```json
+{
+  "mcpServers": {
+    "getapi": {
+      "command": "npx",
+      "args": ["-y", "getapi-mcp-server"],
+      "env": {
+        "GETAPI_API_KEY": ""
+      }
+    }
+  }
+}
+```
+</details>
 
-- Official Skills Hub: [getapi.pro/skills](https://getapi.pro/skills)
-- Live Models and Pricing: [getapi.pro/models](https://getapi.pro/models) | [getapi.pro/pricing](https://getapi.pro/pricing)
-- Client Setup Guides: [WorkBuddy](https://getapi.pro/docs/workbuddy) | [Cherry Studio](https://getapi.pro/docs/cherry-studio) | [Quickstart](https://getapi.pro/docs/quickstart)
-- MCP Server Source: [github.com/getapi-pro/getapi-mcp-server](https://github.com/getapi-pro/getapi-mcp-server)
+<details>
+<summary><strong>Cline / Roo Code</strong> · <code>cline_mcp_settings.json</code></summary>
+
+```json
+{
+  "mcpServers": {
+    "getapi": {
+      "command": "npx",
+      "args": ["-y", "getapi-mcp-server"],
+      "env": {
+        "GETAPI_API_KEY": ""
+      }
+    }
+  }
+}
+```
+</details>
+
+<details>
+<summary><strong>Claude Desktop / Cherry Studio / OpenCode / Zed / goose</strong></summary>
+
+Print exact client-specific configuration snippets using the built-in helper:
+
+```bash
+npx -y getapi-mcp-server config claude-desktop
+npx -y getapi-mcp-server config cherry-studio
+npx -y getapi-mcp-server config opencode
+npx -y getapi-mcp-server config cursor --with-key
+```
+</details>
+
+### 3. Verify Connectivity
+
+```bash
+npx -y getapi-mcp-server doctor
+```
+
+---
+
+## Client Skills Directory Reference
+
+If you install manually instead of using `npx skills add`, copy the target folder from `skills/` (for example `skills/getapi-pricing/`) into your client's personal skills directory:
+
+| Client | Default Personal Skills Directory |
+| :--- | :--- |
+| Claude Code | `~/.claude/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| OpenAI Codex / Zed / goose | `~/.agents/skills/` |
+| VS Code Copilot / Copilot CLI | `~/.copilot/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| Cline | `~/.cline/skills/` |
+| Cherry Studio / Chatbox | Import the skill subfolder from settings |
+
+---
+
+## Common Workflows
+
+### Compare Live USD Coding Rates (No API Key)
+
+```text
+Use getapi-pricing to compare anthropic/claude-opus-5.6 and openai/gpt-6.3-astra
+for 500k cached input tokens, 50k uncached input tokens, and 20k output tokens.
+```
+
+### Quote and Generate an Image
+
+```text
+Use getapi-image to quote 1 image at 2K 16:9 with google/nano-banana-3,
+wait for my confirmation, then generate an editorial coffee bag photo saved to ./out/coffee.png.
+```
+
+### Submit Async Video and Download MP4
+
+```text
+Use getapi-video to quote 5 seconds at 1080p with bytedance/seedance-2.6.
+After I confirm, submit non-blocking, report engine and taskId, then poll and save to ./out/coast.mp4.
+```
+
+---
+
+## Security, Privacy, and Release Roadmap
+
+- **Keyless catalog & pricing**: `getapi_list_models` and `getapi_compare_pricing` declare `readOnlyHint: true` and send only public catalog GET requests.
+- **No secrets in chat**: Never paste `GETAPI_API_KEY` into prompts, issues, or logs. Configure it only in your local MCP environment variables.
+- **Mandatory pre-flight quote & confirmation**: `getapi-image` and `getapi-video` always show live USD estimates before calling billable tools, and never retry blindly after timeouts.
+- **Zero prompt data retention**: Stateless gateway forwarding with verifiable per-call receipts via `/v1/generation`. Remote generated images and MP4s expire after 24 hours by default, so pass `output_path` to save files locally.
+- **Release roadmap**:
+  - **v1.0.0 (this repository)**: Standard `SKILL.md` skills powered by the cross-platform npm runtime `getapi-mcp-server` on Windows, macOS, and Linux.
+  - **Signed native runtime ([getapi.pro/skills](https://getapi.pro/skills))**: Optional Ed25519-verified release bundles backed by the local `getapi_creator` binary with OS keychain credential isolation. Skill names (`getapi-image` and `getapi-video`) stay identical so you can upgrade in place without renaming.
+
+---
+
+## Related Open-Source Repositories
+
+- [getapi-mcp-server](https://github.com/getapi-pro/getapi-mcp-server) — Official MCP server (npm, Glama 100%, M8ven Grade B, HOL Verified)
+- [llm-cache-audit](https://github.com/getapi-pro/llm-cache-audit) — Zero-dependency PyPI CLI for Prompt Caching and receipt auditing
+- [n8n-nodes-getapi](https://github.com/getapi-pro/n8n-nodes-getapi) — Official n8n community node
+- [getapi-comfyui-nodes](https://github.com/getapi-pro/getapi-comfyui-nodes) — Official ComfyUI custom nodes
+
+## Links
+
+- [Official Skills Hub](https://getapi.pro/skills)
+- [Quickstart & Documentation](https://getapi.pro/docs/quickstart)
+- [WorkBuddy Setup Guide](https://getapi.pro/docs/workbuddy) | [Cherry Studio Setup Guide](https://getapi.pro/docs/cherry-studio)
+- [Live Models](https://getapi.pro/models) | [USD Pricing](https://getapi.pro/pricing) | [API Keys](https://getapi.pro/keys)
+- [Changelog](./CHANGELOG.md) | [Security Policy](./SECURITY.md) | [Issue Tracker](https://github.com/getapi-pro/skills/issues)
+- Community: [Telegram `@getapipro`](https://t.me/getapipro) | `support@getapi.pro`
 
 ## License
 
