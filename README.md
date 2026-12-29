@@ -218,8 +218,8 @@ After I confirm, submit non-blocking, report engine and taskId, then poll and sa
 - **Mandatory pre-flight quote & confirmation**: `getapi-image` and `getapi-video` always show live USD estimates before calling billable tools, and never retry blindly after timeouts.
 - **Zero prompt data retention**: Stateless gateway forwarding with verifiable per-call receipts via `/v1/generation`. Remote generated images and MP4s expire after 24 hours by default, so pass `output_path` to save files locally.
 - **Release roadmap**:
-  - **v1.0.0 (this repository)**: Standard `SKILL.md` skills powered by the cross-platform npm runtime `getapi-mcp-server` on Windows, macOS, and Linux.
-  - **Signed native runtime ([getapi.pro/skills](https://getapi.pro/skills))**: Optional Ed25519-verified release bundles backed by the local `getapi_creator` binary with OS keychain credential isolation. Skill names (`getapi-image` and `getapi-video`) stay identical so you can upgrade in place without renaming.
+  - **Cross-platform MCP edition (this repository, `v1.0.0`)**: Standard `SKILL.md` skills powered by `getapi-mcp-server`, ready today on Windows, macOS, and Linux.
+  - **Signed native edition ([getapi.pro/skills](https://getapi.pro/skills), `v1.0.0` / `sequence=1`)**: Ed25519-verified bundles distributed from `https://download.getapi.pro` are now live for **Linux x64, Linux ARM64, and `any` lightweight packages** (with OS keychain credential isolation via local `getapi_creator`). macOS and Windows users can use this repository (`npx skills add getapi-pro/skills` + `npx -y getapi-mcp-server`) today; signed macOS and Windows native bundles will follow in `sequence=2`. Skill names (`getapi-image` and `getapi-video`) remain identical for in-place upgrades.
 
 ---
 

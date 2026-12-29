@@ -218,8 +218,8 @@ npx -y getapi-mcp-server doctor
 - **生成前报价确认与防重复扣费**：`getapi-image` 与 `getapi-video` 强制先展示实时美元估价并等待用户确认；如遇超时或状态不明，一律先查询原任务或 `/v1/generation` 回执，不盲目重发。
 - **零数据留存与媒体留存期**：网关无状态转发，远端生成图片与视频默认保留 24 小时，建议调用时传入 `output_path` 及时保存至本地。
 - **版本演进说明**：
-  - **v1.0.0（本仓库）**：跨 Windows / macOS / Linux 即装即用的标准 `SKILL.md` 技能，底层调用已发布 npm 的 `getapi-mcp-server`。
-  - **原生签名发行版（[getapi.pro/skills](https://getapi.pro/skills)）**：即将逐步上线支持 Ed25519 离线验签与操作系统凭据库隔离的 `getapi_creator` 本地二进制发行包；技能名称（`getapi-image`、`getapi-video`）保持不变，可原位平滑升级。
+  - **跨平台 MCP 版（本仓库 `v1.0.0`）**：基于已发布 npm 的 `getapi-mcp-server`，在 Windows / macOS / Linux 即装即用。
+  - **官方原生签名版（[getapi.pro/skills](https://getapi.pro/skills)，`v1.0.0` / `sequence=1`）**：基于 `https://download.getapi.pro` 分发的 Ed25519 正式签名包**已首批上线，支持 Linux x64、Linux ARM64 及 `any` 轻量包**（配合本地 `getapi_creator` 实现操作系统凭据库隔离）。macOS 与 Windows 用户当前可先使用本公开仓（`npx skills add getapi-pro/skills` + `npx -y getapi-mcp-server`），原生签名包将在下一阶段（`sequence=2`）叠加；技能名称（`getapi-image`、`getapi-video`）保持不变，可原位升级。
 
 ---
 
