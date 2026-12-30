@@ -89,4 +89,3 @@ Expected output: Exact settled USD charge, token or unit details, and status ret
 - `reference_image_paths` and `reference_image_urls` each accept at most 5 entries per call in `getapi-mcp-server@0.2.1`.
 - Never fall back to placeholder SVGs, Python drawings, or unrelated image tools if `getapi_generate_image` is unavailable or returns an error.
 - Never hardcode image prices from memory; always read live USD rates from `getapi_compare_pricing`.
-- For the optional Ed25519-signed local runtime with OS keychain credential isolation, see [getapi.pro/skills/getapi-image](https://getapi.pro/skills/getapi-image).

@@ -17,7 +17,7 @@
     <a href="https://cursor.com/install-mcp?name=getapi&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdldGFwaS1tY3Atc2VydmVyIl19"><img src="https://img.shields.io/badge/Cursor-Add_MCP_Server-111827?style=for-the-badge&logo=cursor&logoColor=white" alt="Install MCP in Cursor" /></a>&nbsp;&nbsp;<a href="https://vscode.dev/redirect?url=vscode:mcp/install?%7B%22name%22%3A%22getapi%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22getapi-mcp-server%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code-Add_MCP_Server-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install MCP in VS Code" /></a>
   </p>
   <p>
-    <a href="#included-skills">Included Skills</a> · <a href="#quick-start">Quick Start</a> · <a href="#client-skills-directory-reference">Client Directories</a> · <a href="#common-workflows">Workflows</a> · <a href="#security-privacy-and-release-roadmap">Security</a>
+    <a href="#included-skills">Included Skills</a> · <a href="#quick-start">Quick Start</a> · <a href="#client-skills-directory-reference">Client Directories</a> · <a href="#common-workflows">Workflows</a> · <a href="#security-and-privacy">Security</a>
   </p>
 </div>
 
@@ -211,15 +211,13 @@ After I confirm, submit non-blocking, report engine and taskId, then poll and sa
 
 ---
 
-## Security, Privacy, and Release Roadmap
+## Security and Privacy
 
 - **Keyless catalog & pricing**: `getapi_list_models` and `getapi_compare_pricing` declare `readOnlyHint: true` and send only public catalog GET requests.
 - **No secrets in chat**: Never paste `GETAPI_API_KEY` into prompts, issues, or logs. Configure it only in your local MCP environment variables.
 - **Mandatory pre-flight quote & confirmation**: `getapi-image` and `getapi-video` always show live USD estimates before calling billable tools, and never retry blindly after timeouts.
 - **Zero prompt data retention**: Stateless gateway forwarding with verifiable per-call receipts via `/v1/generation`. Remote generated images and MP4s expire after 24 hours by default, so pass `output_path` to save files locally.
-- **Release roadmap**:
-  - **Cross-platform MCP edition (this repository, `v1.0.0`)**: Standard `SKILL.md` skills powered by `getapi-mcp-server`, ready today on Windows, macOS, and Linux.
-  - **Signed native edition ([getapi.pro/skills](https://getapi.pro/skills), `v1.0.0` / `sequence=1`)**: Ed25519-verified bundles distributed from `https://download.getapi.pro` are now live for **Linux x64, Linux ARM64, and `any` lightweight packages** (with OS keychain credential isolation via local `getapi_creator`). macOS and Windows users can use this repository (`npx skills add getapi-pro/skills` + `npx -y getapi-mcp-server`) today; signed macOS and Windows native bundles will follow in `sequence=2`. Skill names (`getapi-image` and `getapi-video`) remain identical for in-place upgrades.
+- **Unified cross-platform distribution**: All official GetAPI skills on [getapi.pro/skills](https://getapi.pro/skills) are distributed through this MIT GitHub repository and share one `npx -y getapi-mcp-server` stdio runtime (Node.js 20+) across macOS, Windows, and Linux.
 
 ---
 

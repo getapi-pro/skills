@@ -17,7 +17,7 @@
     <a href="https://cursor.com/install-mcp?name=getapi&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdldGFwaS1tY3Atc2VydmVyIl19"><img src="https://img.shields.io/badge/Cursor-一键添加_MCP-111827?style=for-the-badge&logo=cursor&logoColor=white" alt="在 Cursor 中安装 MCP" /></a>&nbsp;&nbsp;<a href="https://vscode.dev/redirect?url=vscode:mcp/install?%7B%22name%22%3A%22getapi%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22getapi-mcp-server%22%5D%7D"><img src="https://img.shields.io/badge/VS_Code-一键添加_MCP-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="在 VS Code 中安装 MCP" /></a>
   </p>
   <p>
-    <a href="#包含技能">包含技能</a> · <a href="#快速接入">快速接入</a> · <a href="#客户端技能目录对照">目录对照</a> · <a href="#常见使用示例">使用示例</a> · <a href="#安全隐私与版本路线">安全说明</a>
+    <a href="#包含技能">包含技能</a> · <a href="#快速接入">快速接入</a> · <a href="#客户端技能目录对照">目录对照</a> · <a href="#常见使用示例">使用示例</a> · <a href="#安全与隐私">安全说明</a>
   </p>
 </div>
 
@@ -211,15 +211,13 @@ npx -y getapi-mcp-server doctor
 
 ---
 
-## 安全隐私与版本路线
+## 安全与隐私
 
 - **只读查价与零密钥**：`getapi_list_models` 与 `getapi_compare_pricing` 均声明 `readOnlyHint: true`，仅请求公开目录 GET 接口，不读取本地文件或发送凭据。
 - **严禁在对话中粘贴密钥**：`GETAPI_API_KEY` 仅配置于本地 MCP 环境变量，切勿发送到聊天窗口、Issue 或日志中。
 - **生成前报价确认与防重复扣费**：`getapi-image` 与 `getapi-video` 强制先展示实时美元估价并等待用户确认；如遇超时或状态不明，一律先查询原任务或 `/v1/generation` 回执，不盲目重发。
 - **零数据留存与媒体留存期**：网关无状态转发，远端生成图片与视频默认保留 24 小时，建议调用时传入 `output_path` 及时保存至本地。
-- **版本演进说明**：
-  - **跨平台 MCP 版（本仓库 `v1.0.0`）**：基于已发布 npm 的 `getapi-mcp-server`，在 Windows / macOS / Linux 即装即用。
-  - **官方原生签名版（[getapi.pro/skills](https://getapi.pro/skills)，`v1.0.0` / `sequence=1`）**：基于 `https://download.getapi.pro` 分发的 Ed25519 正式签名包**已首批上线，支持 Linux x64、Linux ARM64 及 `any` 轻量包**（配合本地 `getapi_creator` 实现操作系统凭据库隔离）。macOS 与 Windows 用户当前可先使用本公开仓（`npx skills add getapi-pro/skills` + `npx -y getapi-mcp-server`），原生签名包将在下一阶段（`sequence=2`）叠加；技能名称（`getapi-image`、`getapi-video`）保持不变，可原位升级。
+- **全平台统一分发**：官网 [getapi.pro/skills](https://getapi.pro/skills) 与本仓库统一采用 MIT 开源 GitHub 技能 + `npx -y getapi-mcp-server`（Node.js 20+）方案，在 macOS、Windows 与 Linux 上一套配置即装即用。
 
 ---
 

@@ -98,4 +98,3 @@ Expected output: Task status, videoUrl when complete, savedPath, and sizeBytes.
 - Never claim a clip is finished until `getapi_get_video_status` reports terminal success and returns a verified `videoUrl` or `savedPath`. Never substitute still frames for video.
 - In `getapi-mcp-server@0.2.1`, duration accepts integers from `4` to `15` seconds and opening frames support `first_frame_image_path` / `first_frame_image_url`.
 - Never hardcode video prices from memory; always read live USD rates from `getapi_compare_pricing`.
-- For the optional Ed25519-signed local runtime with OS keychain credential isolation and receipt recovery, see [getapi.pro/skills/getapi-video](https://getapi.pro/skills/getapi-video).
