@@ -14,7 +14,7 @@ Create and retrieve async AI videos via `getapi-mcp-server` with live catalog se
 
 ## When to Use
 
-- The user wants to generate text-to-video or image-to-video clips using GetAPI models (such as `bytedance/seedance-2.6`, `kuaishou/kling-4.0`, `alibaba/wan-3.0`, or `minimax/minimax-h3`).
+- The user wants to generate text-to-video or image-to-video clips using GetAPI models (such as `bytedance/seedance-2.6`, `bytedance/seedance-2.6-flash`, `kuaishou/kling-4.5-preview`, `alibaba/wan-3.0-prime`, or `minimax/minimax-h3`).
 - The user wants to check the status of an existing async video job, download the finished MP4, or audit its settled USD charge.
 - Do not trigger for still image generation (use `getapi-image`), pure non-video pricing lookups (use `getapi-pricing`), or video-only analysis tasks that do not call GetAPI.
 - If the user only asks for a storyboard, shot list, or prompt draft, write it directly without calling generation tools.
@@ -67,12 +67,12 @@ Expected output: engine and taskId returned immediately so the client does not t
 ### Image-to-video with opening frame
 
 ```text
-User request: Animate ./assets/product-hero.png into a 5-second 16:9 shot using kuaishou/kling-4.0.
+User request: Animate ./assets/product-hero.png into a 5-second 16:9 shot using bytedance/seedance-2.6-flash.
 Step 1: Quote with getapi_compare_pricing and confirm the local file path.
 Step 2 (after approval): getapi_generate_video({
-  model: "kuaishou/kling-4.0",
+  model: "bytedance/seedance-2.6-flash",
   prompt: "Gentle camera orbit around the product while soft sunlight shifts across the surface, preserve product shape and label",
-  resolution: "1080P",
+  resolution: "1080p",
   duration: 5,
   first_frame_image_path: "./assets/product-hero.png",
   wait_for_completion: false
@@ -97,4 +97,5 @@ Expected output: Task status, videoUrl when complete, savedPath, and sizeBytes.
 - Never resubmit a video task after a timeout, disconnect, or ambiguous response; doing so can double-bill the user.
 - Never claim a clip is finished until `getapi_get_video_status` reports terminal success and returns a verified `videoUrl` or `savedPath`. Never substitute still frames for video.
 - In `getapi-mcp-server@0.2.1`, duration accepts integers from `4` to `15` seconds and opening frames support `first_frame_image_path` / `first_frame_image_url`.
+- `getapi_list_models` and `getapi_compare_pricing` cover all live video flagships (including `kuaishou/kling-4.5-preview`). In `getapi-mcp-server@0.2.1`, `getapi_generate_video` routes directly through the `seedance`, `dashscope` (`wan-3.0*`, `happywan*`, `kling-4.0-omni`), and `minimax` engines.
 - Never hardcode video prices from memory; always read live USD rates from `getapi_compare_pricing`.
