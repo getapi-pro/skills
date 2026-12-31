@@ -235,7 +235,7 @@ npx -y getapi-mcp-server doctor
 - [WorkBuddy 接入教程](https://getapi.pro/zh-cn/docs/workbuddy) | [Cherry Studio 接入教程](https://getapi.pro/zh-cn/docs/cherry-studio)
 - [实时模型目录](https://getapi.pro/models) | [实时美元价目表](https://getapi.pro/zh-cn/pricing) | [密钥管理](https://getapi.pro/keys)
 - [更新日志](./CHANGELOG.md) | [安全策略](./SECURITY.md) | [问题反馈](https://github.com/getapi-pro/skills/issues)
-- 社群与支持：[Telegram `@getapipro`](https://t.me/getapipro) | `support@getapi.pro`
+- 社群与支持：[X `@getapi_pro`](https://x.com/getapi_pro) | [Telegram `@getapipro`](https://t.me/getapipro) | `support@getapi.pro`
 
 ## 开源协议
 

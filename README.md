@@ -235,7 +235,7 @@ After I confirm, submit non-blocking, report engine and taskId, then poll and sa
 - [WorkBuddy Setup Guide](https://getapi.pro/docs/workbuddy) | [Cherry Studio Setup Guide](https://getapi.pro/docs/cherry-studio)
 - [Live Models](https://getapi.pro/models) | [USD Pricing](https://getapi.pro/pricing) | [API Keys](https://getapi.pro/keys)
 - [Changelog](./CHANGELOG.md) | [Security Policy](./SECURITY.md) | [Issue Tracker](https://github.com/getapi-pro/skills/issues)
-- Community: [Telegram `@getapipro`](https://t.me/getapipro) | `support@getapi.pro`
+- Community: [X `@getapi_pro`](https://x.com/getapi_pro) | [Telegram `@getapipro`](https://t.me/getapipro) | `support@getapi.pro`
 
 ## License
 
